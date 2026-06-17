@@ -822,7 +822,7 @@ auth.onAuthStateChanged(async (user) => {
   if (user) {
     currentUser = user;
     const snap = await userDoc(user.uid).get();
-    currentUserProfile = snap.exists() ? snap.data() : { displayName: user.email, perm: 'viewer' };
+    currentUserProfile = snap.exists ? snap.data() : { displayName: user.email, perm: 'viewer' };
 
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
@@ -856,7 +856,7 @@ function subscribeData() {
   }, err => console.error('OS listener:', err));
 
   unsubSetores = setoresDoc().onSnapshot(snap => {
-    if (snap.exists()) {
+    if (snap.exists) {
       db.setores = snap.data().list || [];
     } else {
       setoresDoc().set({ list: [
